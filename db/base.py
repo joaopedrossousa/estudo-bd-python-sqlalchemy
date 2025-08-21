@@ -1,14 +1,11 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
-from models.livros import Livro
 
-db = create_engine("sqlite:///banco_de_dados" ".db")
 
-# Parametro que aponta para o banco de dados
-Session = sessionmaker(bind=db)
+DATABASE_URL = "sqlite:///banco_de_dados.db"
 
-# Carregue o objeto da sessão em uma variavel
-session = Session()
+engine = create_engine(DATABASE_URL, echo=True)  # echo=True opcional p/ log SQL
+
+SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
 Base = declarative_base()
-Base.metadata.create_all(bind=db)
